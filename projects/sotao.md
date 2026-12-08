@@ -1,7 +1,7 @@
 # sotao
 
 **Dono:** DABS
-**Estado:** publicado (uso pessoal), 2026-10-06
+**Estado:** arquivado, 2026-12-08 (estava publicado, uso pessoal, desde 2026-10-06)
 **Destino:** pessoal. Se mudar, ver ADR-001 (5).
 **Pasta:** `products/sotao/`
 
@@ -9,7 +9,9 @@
 
 *Sótão — studio cards*: baralho de ideias para o estúdio, SvelteKit em Cloudflare Workers +
 D1, instalável e offline. Publicada (gate 3, 2026-10-06) em https://sotao.escarpa-audio.workers.dev,
-com o aspeto G (gate 2) implementado. Falta DABS usá-la no telemóvel; ver Próximos passos.
+com o aspeto G (gate 2) implementado. **Arquivada a 2026-12-08** (decisão 10): as cartas vivem agora no
+ginásio da página Música da `dabs-toolbox`, que chega ao telemóvel pela Tailscale. O código fica aqui.
+O Worker e o D1 continuam no ar até DABS mandar apagá-los.
 
 ## Decisões do projeto
 
@@ -24,6 +26,11 @@ com o aspeto G (gate 2) implementado. Falta DABS usá-la no telemóvel; ver Pró
 7. 2026-10-06, DABS, gate 2: aspeto **G · Baralho suave** "por enquanto" (`products/sotao/docs/LOOK.md`).
 8. 2026-10-06, DABS: **Cloudflare D1 em vez de Turso** (substitui a parte Turso da decisão 6). Porquê: uma conta só, sem serviço nem token extra, e o D1 tem as chaves estrangeiras sempre ligadas, o que fecha o risco do `PRAGMA foreign_keys` sobre HTTP. Alternativa pesada e posta de lado por agora: VPS com Node + ficheiro SQLite (zero mudanças de código, mas operação contínua). Custo: trocar o driver e passar a única transação (importar) a `batch`.
 9. 2026-10-06, DABS: fica em `sotao.escarpa-audio.workers.dev`, sem domínio próprio. O nome da conta só aparece no URL e a app é de uso pessoal; reabre-se se a app for partilhada.
+10. 2026-12-08, DABS: **a app fica arquivada.** As 233 cartas foram revistas e passaram para o ginásio da
+    página Música da `dabs-toolbox` (`docs/musica/cartas.json`, spec `handbook/specs/musica.md`, d09), junto
+    das missões, das sessões e do curso do MPC; o telemóvel chega lá pelo porteiro da toolbox, só pela
+    Tailscale (ADR-013 da `dabs-toolbox`). Nada é apagado: o código fica, e o Worker e o D1 ficam no ar até
+    DABS mandar. A pergunta 1 de «Por decidir» deixa de bloquear o que quer que seja.
 
 ## Por decidir
 
@@ -37,7 +44,8 @@ com o aspeto G (gate 2) implementado. Falta DABS usá-la no telemóvel; ver Pró
 - [x] Aspeto G implementado e verificado em capturas, 390 e 1280 px, dois temas (2026-10-06)
 - [x] Turso trocado por D1 (decisão 8); base D1 `sotao` criada na conta, WEUR (2026-10-06)
 - [x] Primeiro deploy (gate 3), 2026-10-06: https://sotao.escarpa-audio.workers.dev
-- [ ] DABS entra no telemóvel, instala a PWA e usa uma noite (telemóvel real, teclado, offline). A importação já foi confirmada no D1 remoto: 188 cartas a 2026-10-06 e 13 a 2026-10-07
+- [—] ~~DABS entra no telemóvel, instala a PWA e usa uma noite~~: não acontece, a app foi arquivada (decisão 10)
+- [ ] DABS: dizer se apaga o Worker `sotao` e o D1 `sotao` na Cloudflare (por agora ficam)
 
 ## Histórico
 
@@ -46,3 +54,4 @@ com o aspeto G (gate 2) implementado. Falta DABS usá-la no telemóvel; ver Pró
 - 2026-10-06: movido para o `dabs-apps`; nomes reais no git; marcas da Escarpa removidas.
 - 2026-10-06: gate 2 (aspeto G) e implementação no `main`.
 - 2026-10-06: D1 em vez de Turso; gate 3, primeiro deploy.
+- 2026-12-08: arquivada; as cartas passaram para a página Música da `dabs-toolbox`.
