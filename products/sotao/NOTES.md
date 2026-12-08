@@ -5,6 +5,9 @@
 
 ## Para a próxima sessão
 
+- **Arquivada a 2026-12-08 (DABS, `projects/sotao.md` decisão 10).** Não se acrescenta nada aqui: as cartas
+  vivem no ginásio da página Música da `dabs-toolbox`. O Worker e o D1 continuam no ar até DABS mandar
+  apagá-los. O que está abaixo é o estado em que ficou.
 - **Publicada (gate 3, DABS, 2026-10-06):** https://sotao.escarpa-audio.workers.dev, Worker `sotao`,
   versão `e9f6e8e2`, D1 `sotao` (WEUR). 118 testes. Aspeto G; D1 em vez de Turso (decisão 8).
 - **Verificado em produção:** o primeiro pedido migrou e semeou (1,3 s; 47 peças, 32 cartas, 1
